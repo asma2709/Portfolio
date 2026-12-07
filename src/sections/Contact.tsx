@@ -94,11 +94,14 @@ export function Contact() {
 
     setErrors({});
 
+    const isConfiguredEnv = (val?: string): val is string =>
+      Boolean(val && !val.startsWith('your_') && !val.endsWith('_here'));
+
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
     const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
 
-    if (!serviceId || !templateId || !publicKey) {
+    if (!isConfiguredEnv(serviceId) || !isConfiguredEnv(templateId) || !isConfiguredEnv(publicKey)) {
       setStatus('error');
       setFeedback(
         `Email delivery is not configured yet (missing EmailJS environment variables). Please email ${PERSONAL.email} directly.`
@@ -110,10 +113,12 @@ export function Contact() {
     setFeedback('');
 
     try {
-      await emailjs.send(
+      const response = await emailjs.send(
         serviceId,
         templateId,
         {
+          name: form.name.trim(),
+          email: form.email.trim(),
           from_name: form.name.trim(),
           from_email: form.email.trim(),
           reply_to: form.email.trim(),
@@ -123,6 +128,10 @@ export function Contact() {
         },
         { publicKey }
       );
+
+      if (response.status !== 200) {
+        throw new Error(`EmailJS returned unexpected status ${response.status}`);
+      }
 
       setStatus('success');
       setFeedback('Message sent successfully! Thank you for reaching out — I will reply soon.');

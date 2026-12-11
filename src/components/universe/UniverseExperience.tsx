@@ -10,13 +10,14 @@ import {
   type ReactNode,
 } from 'react';
 import * as THREE from 'three';
-import { RefreshCw, LayoutGrid } from 'lucide-react';
+import { RefreshCw, LayoutGrid, Building2, ArrowRight, X } from 'lucide-react';
 import { PERSONAL } from '@/data/portfolio';
 import type { DeskTargetId } from '@/three/InteractiveObject';
 import type { InspectMeta } from '@/three/universe/CodeCity';
 import type { UniverseCameraFocus } from '@/three/universe/UniverseCamera';
 import {
   UNIVERSE_ZONES,
+  type CityLandmarkConfig,
   type TeleportRequest,
   type UniverseZoneId,
   type VehicleInput,
@@ -173,6 +174,9 @@ export function UniverseExperience({
   const [retryKey, setRetryKey] = useState(0);
 
   const [activeZone, setActiveZone] = useState<UniverseZoneId | null>('island');
+  const [approachedLandmark, setApproachedLandmark] = useState<CityLandmarkConfig | null>(null);
+  const [arrivedLandmark, setArrivedLandmark] = useState<CityLandmarkConfig | null>(null);
+  const [dismissedArrivalId, setDismissedArrivalId] = useState<string | null>(null);
   const [inspection, setInspection] = useState<{
     id: DeskTargetId;
     focus: NonNullable<UniverseCameraFocus>;
@@ -187,7 +191,7 @@ export function UniverseExperience({
     right: false,
     boost: false,
   });
-  const roverPosRef = useRef(new THREE.Vector3(0, 0, 2));
+  const roverPosRef = useRef(new THREE.Vector3(0, 0, 3.8));
   const roverHeadingRef = useRef(0);
   const speedRef = useRef(0);
   const teleportRef = useRef<TeleportRequest | null>(null);
@@ -225,15 +229,34 @@ export function UniverseExperience({
     []
   );
 
-  // Allow Escape key to close any open inspection drawer
+  const handleArrivalChange = useCallback((landmark: CityLandmarkConfig | null) => {
+    setArrivedLandmark(landmark);
+    if (!landmark) {
+      setDismissedArrivalId(null);
+    }
+  }, []);
+
+  // Allow Escape key to close any open inspection drawer, and Enter to open arrived building
   useEffect(() => {
-    if (!inspection) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setInspection(null);
+      if (e.key === 'Escape' && inspection) {
+        setInspection(null);
+      } else if (
+        e.key === 'Enter' &&
+        !inspection &&
+        arrivedLandmark &&
+        dismissedArrivalId !== arrivedLandmark.targetId
+      ) {
+        handleInspect(
+          arrivedLandmark.targetId,
+          arrivedLandmark.focusPosition,
+          arrivedLandmark.lookAt
+        );
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [inspection]);
+  }, [inspection, arrivedLandmark, dismissedArrivalId, handleInspect]);
 
   if (!webglStatus.supported) {
     return (
@@ -273,7 +296,8 @@ export function UniverseExperience({
             teleportRef={teleportRef}
             focusTarget={inspection?.focus ?? null}
             onZoneChange={setActiveZone}
-            onSelectZone={handleTeleport}
+            onApproachChange={setApproachedLandmark}
+            onArrivalChange={handleArrivalChange}
             onInspect={handleInspect}
             onHover={setHoverLabel}
             onReady={() => setIsReady(true)}
@@ -282,8 +306,8 @@ export function UniverseExperience({
         </Suspense>
       </WebGLErrorBoundary>
 
-      {/* Subtle vignette */}
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(5,6,15,0.65)_100%)]" />
+      {/* Subtle daylight edge glow */}
+      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_center,transparent_65%,rgba(245,239,230,0.22)_100%)]" />
 
       <UniverseHUD
         activeZone={activeZone}
@@ -292,7 +316,63 @@ export function UniverseExperience({
         onSwitchClassic={onSwitchClassic}
       />
       {!inspection && <MobileControls inputRef={inputRef} />}
-      <HoverHint label={inspection ? null : hoverLabel} />
+      <HoverHint
+        label={
+          inspection
+            ? null
+            : hoverLabel ?? (approachedLandmark ? `Approaching ${approachedLandmark.title}` : null)
+        }
+      />
+
+      {/* Interactive Arrival Popup when the car reaches a building */}
+      {!inspection &&
+        arrivedLandmark &&
+        dismissedArrivalId !== arrivedLandmark.targetId && (
+          <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-30 w-[92vw] max-w-md animate-[fadeUp_0.3s_ease-out_forwards]">
+            <div className="rounded-2xl p-4 bg-[#FAF6F0]/95 backdrop-blur-xl border border-[#604638]/25 shadow-[0_14px_38px_rgba(96,70,56,0.22)]">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start gap-3">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#604638] to-[#C49A78] text-[#F5EFE6]">
+                    <Building2 size={18} />
+                  </span>
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#604638]">
+                      Building Reached
+                    </p>
+                    <h4 className="font-display text-base font-bold text-[#2E1F18]">
+                      {arrivedLandmark.title}
+                    </h4>
+                    <p className="text-xs text-[#6B5244] mt-0.5">{arrivedLandmark.subtitle}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDismissedArrivalId(arrivedLandmark.targetId)}
+                  className="rounded-lg p-1 text-[#6B5244] hover:text-[#2E1F18]"
+                  aria-label="Dismiss popup"
+                >
+                  <X size={15} />
+                </button>
+              </div>
+              <div className="mt-3 flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleInspect(
+                      arrivedLandmark.targetId,
+                      arrivedLandmark.focusPosition,
+                      arrivedLandmark.lookAt
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#604638] to-[#C49A78] px-4 py-2 text-xs font-semibold text-[#F5EFE6] transition-transform hover:scale-105"
+                >
+                  Open Section (Enter)
+                  <ArrowRight size={13} />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
       {inspection && (
         <DeskInfoPanel
           target={inspection.id}

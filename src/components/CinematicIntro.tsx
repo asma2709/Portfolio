@@ -14,10 +14,10 @@ const FONT_URL = '/fonts/helvetiker_bold.typeface.json';
 function SceneLights() {
   return (
     <>
-      <ambientLight intensity={0.25} />
-      <pointLight position={[-5, 2, 3]} intensity={40} color="#a855f7" distance={30} />
-      <pointLight position={[5, -1, 3]} intensity={35} color="#22d3ee" distance={30} />
-      <pointLight position={[0, 4, -4]} intensity={20} color="#d946ef" distance={25} />
+      <ambientLight intensity={0.65} color="#FFF8EE" />
+      <pointLight position={[-5, 2, 3]} intensity={40} color="#604638" distance={30} />
+      <pointLight position={[5, -1, 3]} intensity={35} color="#C49A78" distance={30} />
+      <pointLight position={[0, 4, -4]} intensity={20} color="#A67B5B" distance={25} />
       <directionalLight position={[0, 5, 5]} intensity={0.4} color="#ffffff" />
     </>
   );
@@ -69,7 +69,7 @@ export function CinematicIntro({ onEnter }: { onEnter: () => void }) {
           failIfMajorPerformanceCaveat: false,
         }}
         onCreated={({ gl }) => {
-          gl.setClearColor(new THREE.Color('#05060f'));
+          gl.setClearColor(new THREE.Color('#F5EFE6'));
         }}
         dpr={[1, 1.8]}
       >
@@ -82,7 +82,7 @@ export function CinematicIntro({ onEnter }: { onEnter: () => void }) {
       </Canvas>
 
       {/* Vignette + gradient overlay for depth */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(5,6,15,0.85)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(237,227,213,0.88)_100%)]" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink-950/60 via-transparent to-ink-950/80" />
 
       {/* UI Overlay */}

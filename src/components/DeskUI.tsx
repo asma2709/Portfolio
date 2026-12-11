@@ -383,15 +383,16 @@ export function DeskInfoPanel({
       <div
         className="h-full overflow-y-auto overscroll-contain animate-[slideInRight_0.45s_cubic-bezier(0.16,1,0.3,1)_forwards]"
         style={{
-          background: 'linear-gradient(135deg, rgba(5,6,15,0.97) 0%, rgba(10,8,25,0.97) 100%)',
-          borderLeft: '1px solid rgba(168,85,247,0.25)',
+          background: 'linear-gradient(135deg, rgba(250,245,236,0.98) 0%, rgba(245,239,230,0.98) 100%)',
+          borderLeft: '1px solid rgba(96,70,56,0.22)',
           backdropFilter: 'blur(24px)',
+          boxShadow: '-12px 0 40px rgba(96,70,56,0.15)',
         }}
       >
         {/* Gradient top bar */}
         <div
-          className="h-1 w-full"
-          style={{ background: 'linear-gradient(90deg, #a855f7, #22d3ee, #d946ef)' }}
+          className="h-1.5 w-full"
+          style={{ background: 'linear-gradient(90deg, #604638, #C49A78, #8C6A54)' }}
         />
 
         <div className="p-6 md:p-8">
@@ -402,20 +403,20 @@ export function DeskInfoPanel({
               <div
                 className="rounded-xl p-3 mt-0.5 shrink-0"
                 style={{
-                  background: 'linear-gradient(135deg, rgba(168,85,247,0.15), rgba(34,211,238,0.1))',
-                  border: '1px solid rgba(168,85,247,0.3)',
+                  background: 'linear-gradient(135deg, rgba(96,70,56,0.12), rgba(196,154,120,0.2))',
+                  border: '1px solid rgba(96,70,56,0.25)',
                 }}
               >
-                <Icon size={20} className="text-violet-glow" />
+                <Icon size={20} className="text-[#604638]" />
               </div>
               <div>
                 <div className="flex items-center gap-2 mb-1.5">
-                  <span className="h-px w-6 bg-gradient-to-r from-violet-glow to-cyan-glow" />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-cyan-glow">
+                  <span className="h-px w-6 bg-gradient-to-r from-[#604638] to-[#C49A78]" />
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-[#604638]">
                     {panel.eyebrow}
                   </span>
                 </div>
-                <h3 className="font-display text-2xl md:text-3xl font-bold text-white leading-tight">
+                <h3 className="font-display text-2xl md:text-3xl font-bold text-[#2E1F18] leading-tight">
                   {panel.title}{' '}
                   {panel.highlight && (
                     <span className="text-gradient">{panel.highlight}</span>
@@ -425,8 +426,8 @@ export function DeskInfoPanel({
             </div>
             <button
               onClick={onClose}
-              className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:text-white transition-all shrink-0 mt-0.5"
-              style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)' }}
+              className="grid h-9 w-9 place-items-center rounded-lg text-[#604638] hover:text-[#2E1F18] transition-all shrink-0 mt-0.5"
+              style={{ background: 'rgba(96,70,56,0.08)', border: '1px solid rgba(96,70,56,0.2)' }}
               aria-label="Close panel"
             >
               <X size={18} />
@@ -438,10 +439,10 @@ export function DeskInfoPanel({
 
           {/* Footer hint for non-resume panels */}
           {!isResume && (
-            <div className="mt-8 pt-6" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-              <p className="text-xs text-slate-500 flex items-center gap-1.5">
+            <div className="mt-8 pt-6" style={{ borderTop: '1px solid rgba(96,70,56,0.15)' }}>
+              <p className="text-xs text-[#6B5244] flex items-center gap-1.5">
                 <ExternalLink size={12} />
-                Close this panel to return to the full desk view.
+                Close this panel to return to the 3D city view.
               </p>
             </div>
           )}
@@ -461,10 +462,10 @@ export function HoverHint({ label }: { label: string | null }) {
       <div
         className="rounded-full px-5 py-2.5 flex items-center gap-2.5"
         style={{
-          background: 'rgba(10, 8, 25, 0.85)',
+          background: 'rgba(250, 246, 240, 0.92)',
           backdropFilter: 'blur(16px)',
-          border: '1px solid rgba(168, 85, 247, 0.4)',
-          boxShadow: '0 0 20px rgba(168,85,247,0.2), 0 0 40px rgba(34,211,238,0.1)',
+          border: '1px solid rgba(96, 70, 56, 0.25)',
+          boxShadow: '0 10px 28px rgba(96,70,56,0.16), 0 0 24px rgba(196,154,120,0.2)',
         }}
       >
         <span className="h-2 w-2 rounded-full bg-cyan-glow animate-pulse" />
@@ -486,10 +487,10 @@ export function DeskTopBar({ onBackHome }: { onBackHome: () => void }) {
           onClick={onBackHome}
           className="pointer-events-auto inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-slate-200 hover:text-white transition-all hover:scale-105"
           style={{
-            background: 'rgba(10,8,25,0.75)',
+            background: 'rgba(250,246,240,0.9)',
             backdropFilter: 'blur(16px)',
-            border: '1px solid rgba(168,85,247,0.3)',
-            boxShadow: '0 0 20px rgba(168,85,247,0.1)',
+            border: '1px solid rgba(96,70,56,0.25)',
+            boxShadow: '0 8px 24px rgba(96,70,56,0.14)',
           }}
         >
           <ArrowLeft size={16} />
@@ -498,14 +499,14 @@ export function DeskTopBar({ onBackHome }: { onBackHome: () => void }) {
         <div
           className="pointer-events-auto rounded-full px-5 py-2.5 hidden sm:flex items-center gap-3"
           style={{
-            background: 'rgba(10,8,25,0.75)',
+            background: 'rgba(250,246,240,0.9)',
             backdropFilter: 'blur(16px)',
-            border: '1px solid rgba(34,211,238,0.2)',
+            border: '1px solid rgba(196,154,120,0.35)',
           }}
         >
           <span
             className="h-2 w-2 rounded-full animate-pulse"
-            style={{ background: 'linear-gradient(90deg, #a855f7, #22d3ee)' }}
+            style={{ background: 'linear-gradient(90deg, #604638, #C49A78)' }}
           />
           <span className="font-display text-sm font-semibold text-gradient">{PERSONAL.shortName}</span>
           <span className="text-slate-500 text-xs">· Digital Desk</span>
@@ -525,9 +526,9 @@ export function DeskHelper({ visible }: { visible: boolean }) {
       <div
         className="rounded-full px-4 sm:px-6 py-2 sm:py-2.5 flex items-center gap-2.5 sm:gap-3"
         style={{
-          background: 'rgba(5,6,15,0.7)',
+          background: 'rgba(250,246,240,0.86)',
           backdropFilter: 'blur(12px)',
-          border: '1px solid rgba(255,255,255,0.08)',
+          border: '1px solid rgba(96,70,56,0.18)',
         }}
       >
         <span className="h-1.5 w-1.5 rounded-full bg-violet-glow/60 animate-pulse shrink-0" />
@@ -569,9 +570,9 @@ export function DeskQuickNav({
       <div
         className="pointer-events-auto flex items-center gap-1.5 overflow-x-auto max-w-full rounded-full p-1.5"
         style={{
-          background: 'rgba(10,8,25,0.82)',
+          background: 'rgba(250,246,240,0.92)',
           backdropFilter: 'blur(16px)',
-          border: '1px solid rgba(168,85,247,0.25)',
+          border: '1px solid rgba(96,70,56,0.22)',
         }}
       >
         {QUICK_ITEMS.map((item) => {

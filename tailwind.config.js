@@ -5,20 +5,20 @@ export default {
     extend: {
       colors: {
         ink: {
-          950: '#05060f',
-          900: '#080a16',
-          800: '#0c0f1f',
-          700: '#111527',
+          950: '#F5EFE6',
+          900: '#EDE3D5',
+          800: '#E3D5C3',
+          700: '#D4C0A8',
         },
         violet: {
-          glow: '#a855f7',
+          glow: '#604638',
         },
         cyan: {
-          glow: '#22d3ee',
+          glow: '#C49A78',
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        display: ['"Cormorant Garamond"', '"Space Grotesk"', 'Georgia', 'serif'],
         body: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },

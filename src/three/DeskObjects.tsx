@@ -115,6 +115,7 @@ export function CurvedMonitor({
       lookAt={[-2.2, 0.3, -1.2]}
       targetId="about"
       label="About Me"
+      headingY={1.15}
       onSelect={onSelect}
       onHover={onHover}
     >
@@ -181,6 +182,7 @@ export function Laptop({
       lookAt={[0.8, -0.2, 0.6]}
       targetId="projects"
       label="Projects"
+      headingY={0.78}
       onSelect={onSelect}
       onHover={onHover}
     >
@@ -251,6 +253,7 @@ export function RGBKeyboard({
       lookAt={[0.8, -0.25, -0.9]}
       targetId="skills"
       label="Skills"
+      headingY={0.55}
       onSelect={onSelect}
       onHover={onHover}
     >
@@ -316,6 +319,7 @@ export function TrophyShelf({
       lookAt={[3.2, 0.7, -1.5]}
       targetId="achievements"
       label="Achievements"
+      headingY={0.72}
       onSelect={onSelect}
       onHover={onHover}
     >
@@ -377,6 +381,7 @@ export function Smartphone({
       lookAt={[-1.0, -0.1, 1.4]}
       targetId="contact"
       label="Contact"
+      headingY={0.58}
       onSelect={onSelect}
       onHover={onHover}
     >
@@ -422,6 +427,7 @@ export function ResumeDocument({
       lookAt={[2.6, -0.2, 1.2]}
       targetId="resume"
       label="Download Resume"
+      headingY={0.58}
       onSelect={onSelect}
       onHover={onHover}
     >

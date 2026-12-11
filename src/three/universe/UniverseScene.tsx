@@ -2,16 +2,13 @@ import { Suspense, type MutableRefObject } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
 import * as THREE from 'three';
-import { ParticleField } from '@/three/ParticleField';
 import type { DeskTargetId } from '@/three/InteractiveObject';
-import { AsmaIsland } from './AsmaIsland';
-import { AboutZone } from './AboutZone';
-import { CodeCity, type InspectMeta } from './CodeCity';
-import { AIGalaxy } from './AIGalaxy';
-import { AchievementMuseum } from './AchievementMuseum';
-import { CyberRover } from './CyberRover';
+import type { InspectMeta } from './CodeCity';
+import { ModernCity } from './ModernCity';
+import { CityCar } from './CityCar';
 import { UniverseCamera, type UniverseCameraFocus } from './UniverseCamera';
 import type {
+  CityLandmarkConfig,
   TeleportRequest,
   UniverseZoneId,
   VehicleInput,
@@ -25,7 +22,8 @@ type UniverseSceneProps = {
   teleportRef: MutableRefObject<TeleportRequest | null>;
   focusTarget: UniverseCameraFocus;
   onZoneChange: (zone: UniverseZoneId | null) => void;
-  onSelectZone: (zone: UniverseZoneId) => void;
+  onApproachChange: (landmark: CityLandmarkConfig | null) => void;
+  onArrivalChange: (landmark: CityLandmarkConfig | null) => void;
   onInspect: (
     id: DeskTargetId,
     focus: [number, number, number],
@@ -38,8 +36,7 @@ type UniverseSceneProps = {
 };
 
 /**
- * Single unified 3D Canvas for ASMA'S DIGITAL UNIVERSE.
- * Optimized with capped DPR, single shadow-casting directional light, and instanced geometry.
+ * Unified 3D Canvas for the Modern Developer City.
  */
 export function UniverseScene({
   inputRef,
@@ -49,7 +46,8 @@ export function UniverseScene({
   teleportRef,
   focusTarget,
   onZoneChange,
-  onSelectZone,
+  onApproachChange,
+  onArrivalChange,
   onInspect,
   onHover,
   onReady,
@@ -58,17 +56,17 @@ export function UniverseScene({
   return (
     <Canvas
       shadows
-      camera={{ position: [0, 6, 11], fov: 50, near: 0.2, far: 180 }}
+      camera={{ position: [0, 6, 11], fov: 48, near: 0.2, far: 180 }}
       gl={{
         antialias: true,
         alpha: false,
         powerPreference: 'default',
         failIfMajorPerformanceCaveat: false,
         toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.1,
+        toneMappingExposure: 1.18,
       }}
       onCreated={({ gl }) => {
-        gl.setClearColor(new THREE.Color('#05060f'));
+        gl.setClearColor(new THREE.Color('#FAF5EC'));
         gl.domElement.addEventListener('webglcontextlost', (e) => {
           e.preventDefault();
           onContextLost?.();
@@ -77,72 +75,62 @@ export function UniverseScene({
       }}
       dpr={[1, 1.5]}
     >
-      <fog attach="fog" args={['#05060f', 36, 95]} />
+      <fog attach="fog" args={['#FAF5EC', 55, 140]} />
 
       <Suspense fallback={null}>
-        {/* Atmospheric purple + cyan lighting */}
-        <ambientLight intensity={0.32} />
+        {/* Bright warm daylight architectural lighting */}
+        <ambientLight intensity={1.1} color="#FFFDF9" />
+        <hemisphereLight args={['#FFFFFF', '#D8C7B4', 0.85]} />
         <directionalLight
-          position={[14, 24, 14]}
-          intensity={1.3}
-          color="#e2e8f0"
+          position={[22, 34, 18]}
+          intensity={2.2}
+          color="#FFF9EE"
           castShadow
           shadow-mapSize-width={1024}
           shadow-mapSize-height={1024}
           shadow-camera-near={1}
-          shadow-camera-far={70}
-          shadow-camera-left={-28}
-          shadow-camera-right={28}
-          shadow-camera-top={28}
-          shadow-camera-bottom={-28}
+          shadow-camera-far={85}
+          shadow-camera-left={-36}
+          shadow-camera-right={36}
+          shadow-camera-top={36}
+          shadow-camera-bottom={-36}
+          shadow-bias={-0.0005}
         />
-        <pointLight position={[-20, 8, -15]} intensity={140} color="#a855f7" distance={55} decay={2} />
-        <pointLight position={[20, 8, 15]} intensity={130} color="#22d3ee" distance={55} decay={2} />
-        <pointLight position={[0, 8, 26]} intensity={120} color="#d946ef" distance={45} decay={2} />
-        <pointLight position={[-25, 7, 0]} intensity={110} color="#22d3ee" distance={42} decay={2} />
-        <pointLight position={[0, 10, 0]} intensity={70} color="#d946ef" distance={40} decay={2} />
+        {/* Soft fill light from opposite side so shaded facades stay bright */}
+        <directionalLight position={[-18, 16, -16]} intensity={0.85} color="#FAF0E1" />
+        <pointLight position={[-18, 8, -15]} intensity={30} color="#FFF4E0" distance={55} decay={2} />
+        <pointLight position={[18, 8, 15]} intensity={30} color="#FFE8CC" distance={55} decay={2} />
 
-        {/* Procedural IBL environment (no external HDRI fetch required) */}
+        {/* Procedural architectural reflections for glass skyscrapers & car */}
         <Environment resolution={256}>
           <Lightformer
             form="rect"
-            intensity={2.2}
-            color="#a855f7"
-            position={[-12, 8, -10]}
-            scale={[18, 8, 1]}
+            intensity={2.4}
+            color="#fff7ed"
+            position={[-16, 12, -12]}
+            scale={[24, 10, 1]}
             target={[0, 0, 0]}
           />
           <Lightformer
             form="rect"
-            intensity={2.0}
-            color="#22d3ee"
-            position={[12, 7, 10]}
-            scale={[18, 8, 1]}
+            intensity={1.8}
+            color="#C49A78"
+            position={[16, 10, 12]}
+            scale={[24, 10, 1]}
             target={[0, 0, 0]}
           />
-          <Lightformer
-            form="ring"
-            intensity={1.2}
-            color="#e2e8f0"
-            position={[0, 14, 0]}
-            rotation={[Math.PI / 2, 0, 0]}
-            scale={14}
-          />
         </Environment>
-        <ParticleField count={750} radius={62} />
 
-        <AsmaIsland
+        <ModernCity
           roverPosRef={roverPosRef}
           onZoneChange={onZoneChange}
-          onSelectZone={onSelectZone}
+          onApproachChange={onApproachChange}
+          onArrivalChange={onArrivalChange}
+          onSelectLandmark={onInspect}
+          onHover={onHover}
         />
 
-        <AboutZone onSelect={onInspect} onHover={onHover} />
-        <CodeCity onSelect={onInspect} onHover={onHover} />
-        <AIGalaxy onSelect={onInspect} onHover={onHover} />
-        <AchievementMuseum onSelect={onInspect} onHover={onHover} />
-
-        <CyberRover
+        <CityCar
           inputRef={inputRef}
           positionRef={roverPosRef}
           headingRef={roverHeadingRef}
